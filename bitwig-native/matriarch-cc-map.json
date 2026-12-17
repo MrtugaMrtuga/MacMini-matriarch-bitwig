@@ -1,0 +1,245 @@
+{
+  "synth": "Moog Matriarch",
+  "firmware_verified": "v1.2.0 / v1.2.3 / v1.3.0+",
+  "sources": [
+    "Moog Matriarch V1.2.0 Firmware Release Notes (pp. 17-18)",
+    "pencilresearch/midi (Moog/Matriarch.csv)",
+    "mreid/matriarch-editor (SysEx Global Settings v1.2.3-v1.3.0)"
+  ],
+  "midi_cc_14bit": [
+    {
+      "name": "Mod Wheel",
+      "cc_msb": 1,
+      "cc_lsb": 33,
+      "range": "0-16383",
+      "notes": "Min to Max"
+    },
+    {
+      "name": "Modulation Rate",
+      "cc_msb": 3,
+      "cc_lsb": 35,
+      "range": "0-16383",
+      "notes": "Min to Max"
+    },
+    {
+      "name": "Glide Time",
+      "cc_msb": 5,
+      "cc_lsb": 37,
+      "range": "0-16383",
+      "notes": "Min to Max"
+    },
+    {
+      "name": "Arp/Seq Rate",
+      "cc_msb": 8,
+      "cc_lsb": 40,
+      "range": "0-16383",
+      "notes": "Min to Max"
+    },
+    {
+      "name": "Noise Filter Cutoff",
+      "cc_msb": 9,
+      "cc_lsb": 41,
+      "range": "0-16383",
+      "notes": "Dark to Bright"
+    },
+    {
+      "name": "Delay Time",
+      "cc_msb": 12,
+      "cc_lsb": 44,
+      "range": "0-16383",
+      "notes": "Min to Max"
+    },
+    {
+      "name": "Delay Spacing",
+      "cc_msb": 13,
+      "cc_lsb": 45,
+      "range": "0-16383",
+      "notes": "Stereo L/R offset"
+    },
+    {
+      "name": "Arp/Seq Swing",
+      "cc_msb": 14,
+      "cc_lsb": 46,
+      "range": "0-16383",
+      "notes": "Center 8192 = 50% (no swing)"
+    },
+    {
+      "name": "Arp/Seq Gate Length",
+      "cc_msb": 15,
+      "cc_lsb": 47,
+      "range": "0-16383",
+      "notes": "0% to 100% step duration"
+    },
+    {
+      "name": "Oscillator 2 Frequency",
+      "cc_msb": 16,
+      "cc_lsb": 48,
+      "range": "0-16383",
+      "notes": "Center 8192 = 0 st (+/-7 st default; range via SysEx ID 43)"
+    },
+    {
+      "name": "Oscillator 3 Frequency",
+      "cc_msb": 17,
+      "cc_lsb": 49,
+      "range": "0-16383",
+      "notes": "Center 8192 = 0 st (+/-7 st default; range via SysEx ID 44)"
+    },
+    {
+      "name": "Oscillator 4 Frequency",
+      "cc_msb": 18,
+      "cc_lsb": 50,
+      "range": "0-16383",
+      "notes": "Center 8192 = 0 st (+/-7 st default; range via SysEx ID 45)"
+    }
+  ],
+  "midi_cc_switches_and_enums": [
+    {
+      "name": "Sustain Pedal",
+      "cc": 64,
+      "values": "0-63=Off, 64-127=On"
+    },
+    {
+      "name": "Glide On/Off",
+      "cc": 65,
+      "values": "0-63=Off, 64-127=On"
+    },
+    {
+      "name": "Arp/Seq Hold (Latch)",
+      "cc": 69,
+      "values": "0-63=Off, 64-127=On"
+    },
+    {
+      "name": "Arp/Seq Play",
+      "cc": 73,
+      "values": "0-63=Off, 64-127=On"
+    },
+    {
+      "name": "Oscillator 1 Octave",
+      "cc": 74,
+      "values": "0-31=16', 32-63=8', 64-95=4', 96-127=2'"
+    },
+    {
+      "name": "Oscillator 2 Octave",
+      "cc": 75,
+      "values": "0-31=16', 32-63=8', 64-95=4', 96-127=2'"
+    },
+    {
+      "name": "Oscillator 3 Octave",
+      "cc": 76,
+      "values": "0-31=16', 32-63=8', 64-95=4', 96-127=2'"
+    },
+    {
+      "name": "Oscillator 4 Octave",
+      "cc": 77,
+      "values": "0-31=16', 32-63=8', 64-95=4', 96-127=2'"
+    },
+    {
+      "name": "Oscillator Hard Sync Enable",
+      "cc": 80,
+      "values": "0-63=Off, 64-127=On"
+    },
+    {
+      "name": "Osc 2 Hard Sync",
+      "cc": 81,
+      "values": "0-63=Off, 64-127=On"
+    },
+    {
+      "name": "Osc 3 Hard Sync",
+      "cc": 82,
+      "values": "0-63=Off, 64-127=On"
+    },
+    {
+      "name": "Osc 4 Hard Sync",
+      "cc": 83,
+      "values": "0-63=Off, 64-127=On"
+    },
+    {
+      "name": "Glide Type",
+      "cc": 85,
+      "values": "0-42=LCR, 43-84=LCT, 85-127=EXP"
+    },
+    {
+      "name": "Gated Glide",
+      "cc": 86,
+      "values": "0-63=Off, 64-127=On"
+    },
+    {
+      "name": "Legato Glide",
+      "cc": 87,
+      "values": "0-63=Off, 64-127=On"
+    },
+    {
+      "name": "Delay Ping Pong",
+      "cc": 88,
+      "values": "0-63=Off, 64-127=On"
+    },
+    {
+      "name": "Delay Sync",
+      "cc": 89,
+      "values": "0-63=Off, 64-127=On"
+    },
+    {
+      "name": "Mod Square Wave Polarity",
+      "cc": 90,
+      "values": "0-63=Unipolar, 64-127=Bipolar"
+    },
+    {
+      "name": "Arp Mode",
+      "cc": 91,
+      "values": "0-42=Arp, 43-84=Seq, 85-127=Rec"
+    },
+    {
+      "name": "Arp Pattern",
+      "cc": 92,
+      "values": "0-42=Order, 43-84=FW/BW, 85-127=Random"
+    },
+    {
+      "name": "Arp Range / Bank",
+      "cc": 93,
+      "values": "0-42=1 Oct, 43-84=2 Oct, 85-127=3 Oct"
+    },
+    {
+      "name": "Paraphony Mode",
+      "cc": 94,
+      "values": "0-42=1 Voice (Mono), 43-84=2 Voices (Duo), 85-127=4 Voices (Quad)"
+    },
+    {
+      "name": "Multi Trig",
+      "cc": 95,
+      "values": "0-63=Off, 64-127=On"
+    }
+  ],
+  "sysex_format": {
+    "write_template_hex": "F0 04 17 23 <param_id> <msb_7bit> <lsb_7bit> 00 00 00 00 00 00 00 00 <unit_id_00_0F_or_7F> F7",
+    "read_template_hex": "F0 04 17 3E <param_id> 00 00 00 00 00 00 00 00 00 00 <unit_id_00_0F_or_7F> F7",
+    "manufacturer_id": "0x04 (Moog Music Inc.)",
+    "product_id": "0x17 (Matriarch)",
+    "total_bytes": 17
+  },
+  "analog_only_no_midi_cc": [
+    {
+      "parameter": "Mixer Levels (Osc 1-4 & Noise Volume)",
+      "bitwig_solution": "Patch Bitwig HW CV Out -> Matriarch VCA CV IN (master) or Attenuverter / external VCA for per-osc level"
+    },
+    {
+      "parameter": "Oscillator 1-4 Waveforms",
+      "bitwig_solution": "Analog front-panel rotary switches only (no MIDI/CV)"
+    },
+    {
+      "parameter": "Filter 1 & Filter 2 Cutoff",
+      "bitwig_solution": "Patch Bitwig HW CV Out -> CUTOFF 1 IN / CUTOFF 2 IN (1V/Oct)"
+    },
+    {
+      "parameter": "Filter 1 & Filter 2 Resonance / Spacing",
+      "bitwig_solution": "Analog front-panel pots only (no MIDI/CV)"
+    },
+    {
+      "parameter": "Filter & Amp Envelopes (ADSR)",
+      "bitwig_solution": "Trigger via MIDI or Gate, or modulate VCA/Filter directly with Bitwig Segments/ADSR -> HW CV Out"
+    },
+    {
+      "parameter": "Delay Mix & Feedback",
+      "bitwig_solution": "Patch Bitwig HW CV Out -> DELAY TIME IN / FEEDBACK / MIX (front-panel pots for Mix/Feedback)"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+name: Build Matriarch Control (CLAP)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'MacMini-matriarch-bitwig-*' ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            name: macOS-Universal
+            cmake_args: '-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"'
+          - os: windows-latest
+            name: Windows-x64
+            cmake_args: '-A x64'
+          - os: ubuntu-latest
+            name: Linux-x64
+            cmake_args: ''
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release ${{ matrix.cmake_args }}
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Run Unit & CLAP Host Tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Upload CLAP Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MatriarchControl-${{ matrix.name }}
+          path: |
+            build/Matriarch Control.clap
+            build/Release/Matriarch Control.clap
