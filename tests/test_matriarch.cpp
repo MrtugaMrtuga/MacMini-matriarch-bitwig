@@ -1,3 +1,7 @@
+// Keep asserts active even in Release builds
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
 #include "../src/matriarch_spec.hpp"
 #include <clap/clap.h>
 

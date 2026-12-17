@@ -57,6 +57,14 @@ O Matriarch suporta resolução de **14-bit (0–16383)** em todos os CCs entre 
 
 ---
 
+> **Nota sobre o CC 94 (Paraphony Mode):** a tabela das Firmware Notes V1.2.0 da Moog escreve "85-127 = 3 Voice", mas o Matriarch é parafónico de **4 vozes** e o parâmetro Global SysEx equivalente (ID 55) usa os valores **Mono / Duo / Quad**. O plugin rotula a terceira posição como "4 Voices (Quad)".
+
+> **Nota sobre o CC 64 (Sustain):** não aparece na tabela de CCs das Firmware Notes V1.2.0 da Moog; provém da base de dados aberta `pencilresearch/midi` (`Moog/Matriarch.csv`).
+
+> **Botões "Sync All CCs Now" / "Sync Globals (SysEx)":** disparam na transição de 0 para 1. Para voltar a enviar todos os parâmetros, passa o botão para 0 e novamente para 1.
+
+---
+
 ## 3. Global Settings via SysEx (Firmware v1.2.3 / v1.3.0+)
 
 Formato verificado de escrita de parâmetro global (17 bytes):
